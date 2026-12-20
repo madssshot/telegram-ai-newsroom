@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" rx="18" fill="#0e1621"/>
+  <text x="40" y="48" fill="#8ea1b5" font-size="15" font-weight="600">EDITOR BOT</text>
+  <text x="490" y="48" fill="#8ea1b5" font-size="15" font-weight="600">YOUR CHANNEL</text>
+  <text x="860" y="410" fill="#5d7287" font-size="12" text-anchor="end">Illustration with sample content</text>
+  <!-- review card -->
+  <rect x="40" y="66" width="400" height="196" rx="14" fill="#182533"/>
+  <text x="60" y="98" fill="#f5c542" font-size="17">★★★</text>
+  <text x="112" y="98" fill="#fff" font-size="16" font-weight="700">Example Corp open-sources its AI model</text>
+  <text x="60" y="124" fill="#8ea1b5" font-size="14" font-style="italic">Tech Daily · #ai</text>
+  <text x="60" y="152" fill="#e4ecf2" font-size="14">The model runs on a laptop and is free</text>
+  <text x="60" y="172" fill="#e4ecf2" font-size="14">for commercial use.</text>
+  <rect x="60" y="192" width="176" height="30" rx="8" fill="#2b5278"/><text x="104" y="212" fill="#fff" font-size="14">✅ Publish</text>
+  <rect x="244" y="192" width="176" height="30" rx="8" fill="#2b5278"/><text x="294" y="212" fill="#fff" font-size="14">✍️ Draft</text>
+  <rect x="60" y="226" width="176" height="30" rx="8" fill="#2b5278"/><text x="112" y="246" fill="#fff" font-size="14">⏭ Skip</text>
+  <rect x="244" y="226" width="176" height="30" rx="8" fill="#2b5278"/><text x="290" y="246" fill="#fff" font-size="14">🔗 Source</text>
+  <!-- breaking -->
+  <rect x="40" y="278" width="400" height="104" rx="14" fill="#182533"/>
+  <text x="60" y="308" fill="#ff6b6b" font-size="15" font-weight="700">🚨 BREAKING</text>
+  <text x="60" y="334" fill="#fff" font-size="15" font-weight="700">Example Cloud outage takes down apps</text>
+  <text x="60" y="360" fill="#8ea1b5" font-size="14">Reported by 3 sources · published automatically</text>
+  <!-- published post -->
+  <rect x="490" y="66" width="370" height="316" rx="14" fill="#182533"/>
+  <rect x="490" y="66" width="370" height="96" rx="14" fill="#2b5278"/>
+  <text x="675" y="122" fill="#c9d8e6" font-size="14" text-anchor="middle">article image</text>
+  <text x="510" y="194" fill="#fff" font-size="16" font-weight="700">🤖 Example Corp open-sources its AI model</text>
+  <text x="510" y="222" fill="#e4ecf2" font-size="14">Example Corp released the weights of its</text>
+  <text x="510" y="242" fill="#e4ecf2" font-size="14">new model under the <tspan font-weight="700">MIT licence</tspan>.</text>
+  <rect x="510" y="256" width="3" height="62" fill="#6ab3f3"/>
+  <text x="522" y="274" fill="#e4ecf2" font-size="14">• <tspan font-weight="700">8B</tspan> parameters, runs offline</text>
+  <text x="522" y="294" fill="#e4ecf2" font-size="14">• Free for commercial use</text>
+  <text x="522" y="314" fill="#e4ecf2" font-size="14">• Supports <tspan font-weight="700">30</tspan> languages</text>
+  <text x="510" y="350" fill="#6ab3f3" font-size="14">Tech Daily · Tech Pulse</text>
+</svg>

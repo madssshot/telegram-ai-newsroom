@@ -1,0 +1,33 @@
+# A Russian-language crypto channel driven by a local model through Ollama (no API costs).
+telegram:
+  bot_token: ${BOT_TOKEN}
+  channel: ${CHANNEL}
+  admins: ${ADMINS}
+
+llm:
+  provider: ollama
+  model: qwen2.5:14b
+  base_url: ${OLLAMA_URL:-http://localhost:11434/v1}
+
+channel:
+  name: Крипто-сводка
+  description: Главное о криптовалютах без шума и шиллинга.
+  audience: Русскоязычные инвесторы и трейдеры.
+  language: Russian
+  tone: Коротко, по делу, с цифрами. Без советов купить или продать.
+  focus: [regulation, ETF and institutional money, exchange hacks, major price moves]
+  avoid: [token promotions, airdrops, price predictions]
+  polls: true
+
+sources:
+  - { name: CoinDesk, url: "https://www.coindesk.com/arc/outboundfeeds/rss/" }
+  - { name: Cointelegraph, url: "https://cointelegraph.com/rss" }
+  - { name: The Block, url: "https://www.theblock.co/rss.xml" }
+  - { name: Decrypt, url: "https://decrypt.co/feed" }
+
+breaking:
+  keywords: ["\\bhack(ed)?\\b", "\\bexploit\\b", "\\bSEC\\b"]
+
+autopilot:
+  enabled: true
+  every_minutes: 90

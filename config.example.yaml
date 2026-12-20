@@ -1,0 +1,78 @@
+# telegram-ai-newsroom configuration.
+# Secrets come from environment variables (or a .env file next to this one): ${NAME} or ${NAME:-default}.
+
+telegram:
+  bot_token: ${BOT_TOKEN}
+  channel: ${CHANNEL:-@my_channel}      # the bot must be an admin of this channel
+  admins: ${ADMINS}                      # your Telegram user id (ask @userinfobot); several: 111,222
+
+llm:
+  provider: gemini                       # gemini | openai | anthropic | ollama
+  model: gemini-2.5-flash                # any model your provider offers
+  api_key: ${LLM_API_KEY:-}
+  # base_url: https://openrouter.ai/api/v1   # any OpenAI-compatible API (OpenRouter, Groq, LM Studio...)
+  temperature: 0.4
+  min_interval: 4                        # seconds between requests, keeps free tiers happy
+
+# Who you write for. The AI editor reads all of this.
+channel:
+  name: Tech Pulse
+  description: Daily news about technology, AI and startups.
+  audience: Developers and tech enthusiasts who want the important stories without the noise.
+  language: English
+  tone: Clear, concise and a little witty. Facts first, no hype.
+  signature: '<a href="https://t.me/my_channel">Tech Pulse</a>'
+  focus:
+    - AI models and tools
+    - big tech decisions that affect developers
+    - security incidents and outages
+    - startup funding and acquisitions
+  avoid:
+    - celebrity gossip
+    - sponsored content and product deals
+  polls: true
+
+sources:
+  - { name: Hacker News, url: "https://hnrss.org/frontpage" }
+  - { name: The Verge, url: "https://www.theverge.com/rss/index.xml" }
+  - { name: Ars Technica, url: "https://feeds.arstechnica.com/arstechnica/index" }
+  - { name: TechCrunch, url: "https://techcrunch.com/feed/" }
+  - { name: MIT Technology Review, url: "https://www.technologyreview.com/feed/", weight: 1.2 }
+
+filters:
+  max_age_hours: 8
+  skip_url_parts: ["/deals/", "/sponsored/"]
+  skip_keywords: ["\\bdeal of the day\\b", "\\bcoupon\\b"]
+  similarity: 0.6
+
+schedule:
+  fetch_every_minutes: 10
+  triage_batch: 30
+  timezone: Europe/Vilnius
+
+# Editors get cards in the bot with Publish / Draft / Skip buttons
+review:
+  enabled: true
+  min_score: 2
+  max_cards_per_cycle: 3
+  max_cards_per_hour: 6
+  max_per_source: 1
+
+# Publish the best story on its own every N minutes
+autopilot:
+  enabled: false
+  every_minutes: 60
+  min_score: 2
+  hours: "8-22"
+  max_per_day: 12
+
+# Urgent stories reach editors immediately
+breaking:
+  enabled: true
+  keywords: ["\\boutage\\b", "\\bzero-day\\b", "\\bdata breach\\b"]
+  auto_publish: false
+  min_sources: 2
+  max_per_day: 3
+  max_age_minutes: 90
+
+database: data/newsroom.db

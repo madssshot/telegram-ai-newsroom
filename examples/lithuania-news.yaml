@@ -1,0 +1,54 @@
+# A Lithuanian-language news channel: local news first, the world only when it matters for Lithuania.
+telegram:
+  bot_token: ${BOT_TOKEN}
+  channel: ${CHANNEL}
+  admins: ${ADMINS}
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+  api_key: ${LLM_API_KEY}
+  min_interval: 4
+
+channel:
+  name: Lietuvos naujienos
+  description: Short, fact-dense news for people in Lithuania.
+  audience: Adults living in Lithuania who want to know what affects them today.
+  language: Lithuanian
+  tone: Calm, factual and short. Light tone only for absurd stories, never for tragedies.
+  focus:
+    - laws, taxes, prices and wages in Lithuania
+    - security of Lithuania and the Baltic region
+    - crime, courts and accidents in Lithuania
+    - decisions of the EU and NATO that affect Lithuania
+  avoid:
+    - sport
+    - horoscopes and lifestyle fluff
+    - celebrity gossip
+  polls: true
+
+sources:
+  - { name: LRT, url: "https://www.lrt.lt/?rss" }
+  - { name: Delfi, url: "https://www.delfi.lt/rss/feeds/daily.xml" }
+  - { name: Lrytas, url: "https://www.lrytas.lt/rss" }
+  - { name: Verslo žinios, url: "https://www.vz.lt/rss" }
+  - { name: LSM, url: "https://eng.lsm.lv/rss/", weight: 0.8 }
+  - { name: ERR, url: "https://news.err.ee/rss", weight: 0.8 }
+  - { name: BBC Europe, url: "http://feeds.bbci.co.uk/news/world/europe/rss.xml", weight: 0.7 }
+
+filters:
+  max_age_hours: 6
+  skip_url_parts: ["/sportas/", "/sport/", "/horoskop", "/receptai", "/pramogos"]
+  skip_keywords: ["horoskop", "receptas", "krepšin", "futbol"]
+
+schedule:
+  timezone: Europe/Vilnius
+
+autopilot:
+  enabled: true
+  every_minutes: 45
+  min_score: 2
+  hours: "7-23"
+
+breaking:
+  keywords: ["oro pavojus", "sprogim", "evakuacij", "drone.*Lithuan"]

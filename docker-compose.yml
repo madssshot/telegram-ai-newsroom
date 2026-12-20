@@ -1,0 +1,12 @@
+services:
+  newsroom:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data
+    # To use a local model with Ollama running on the host, set llm.base_url to
+    # http://host.docker.internal:11434/v1 and uncomment:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
